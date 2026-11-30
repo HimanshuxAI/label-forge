@@ -126,60 +126,131 @@ labelforge restart
 
 ---
 
+---
+
 ## 🚀 Quick Start
 
-### Option 1: Single Binary (Recommended)
+### Prerequisites
+
+| Requirement | Version | Notes |
+|-------------|---------|-------|
+| **Python** | 3.11 or 3.12 | **Not 3.13+** (pydantic-core/cffi wheels not ready) |
+| **Node.js** | 18+ | For frontend development |
+| **FFmpeg** | 6+ | Bundled in binary/Docker; system install for source |
+| **Docker** | 24+ | Optional, for containerized deploy |
+
+> **macOS:** `brew install python@3.12 ffmpeg`
+> **Ubuntu/Debian:** `sudo apt install python3.12 python3.12-venv ffmpeg`
+> **Windows:** Use [Python 3.12 installer](https://python.org/downloads/release/python-3120/) + [FFmpeg](https://ffmpeg.org/download.html)
+
+---
+
+### Option 1: Docker (Easiest, Air-Gapped Ready)
 ```bash
-# Download (Linux x86_64)
-curl -L https://github.com/HimanshuxAI/label-forge/releases/latest/download/labelforge-linux-amd64 -o labelforge
-chmod +x labelforge
+# Pull pre-built image (when available)
+docker pull ghcr.io/himanshuxai/label-forge:latest
+
+# Or build locally
+cd /path/to/label-forge
+docker build -t labelforge .
 
 # Run
-./labelforge
+docker run -d \
+  -p 8080:8080 \
+  -v labelforge-data:/data \
+  -e LF_SECRET_KEY="your-secret-key" \
+  labelforge
+
 # → Web UI: http://localhost:8080
 # → API:    http://localhost:8080/api
 # → Docs:   http://localhost:8080/docs
 ```
 
-**macOS (Apple Silicon):**
+**Air-gapped deploy:**
 ```bash
+# On internet-connected machine
+docker save ghcr.io/himanshuxai/label-forge:latest -o labelforge.tar
+
+# Transfer to air-gapped machine
+docker load -i labelforge.tar
+docker run -d -p 8080:8080 -v labelforge-data:/data labelforge
+```
+
+---
+
+### Option 2: From Source (Development)
+```bash
+# 1. Clone
+git clone https://github.com/HimanshuxAI/label-forge
+cd label-forge
+
+# 2. Backend (Python 3.11/3.12 required)
+cd backend
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+
+# 3. Frontend (separate terminal)
+cd ../frontend
+npm install
+npm run dev
+
+# 4. Run backend (separate terminal)
+cd backend
+source .venv/bin/activate
+python -m app.main
+
+# → Frontend: http://localhost:3000 (proxies to :8080)
+# → Backend:  http://localhost:8080
+# → API Docs: http://localhost:8080/docs
+```
+
+---
+
+### Option 3: Single Binary (Coming Soon)
+```bash
+# Download from GitHub Releases (when published)
+# Linux x86_64:
+curl -L https://github.com/HimanshuxAI/label-forge/releases/latest/download/labelforge-linux-amd64 -o labelforge
+
+# macOS Apple Silicon:
 curl -L https://github.com/HimanshuxAI/label-forge/releases/latest/download/labelforge-darwin-arm64 -o labelforge
+
 chmod +x labelforge
 ./labelforge
 ```
 
-**Windows:**
-```powershell
-# Download labelforge-windows-amd64.exe from Releases
-.\labelforge.exe
-```
-
-### Option 2: Docker (Air-Gapped Compatible)
-```bash
-# On internet-connected machine
-docker pull himanshuxai/label-forge:latest
-docker save himanshuxai/label-forge:latest -o labelforge.tar
-
-# Transfer to air-gapped machine
-docker load -i labelforge.tar
-docker run -d -p 8080:8080 -v labelforge-data:/data himanshuxai/label-forge:latest
-```
-
-### Option 3: From Source
-```bash
-git clone https://github.com/HimanshuxAI/label-forge
-cd label-forge
-
-# Backend
-cd backend && pip install -r requirements.txt
-python -m app.main
-
-# Frontend (separate terminal)
-cd frontend && npm install && npm run dev
-# → http://localhost:3000 (proxies to :8080)
-```
+> **Note:** Binary releases require PyInstaller build on each platform. Not yet published.
 
 ---
+
+### Option 4: Build Binary Yourself (PyInstaller)
+```bash
+cd backend
+pip install pyinstaller
+
+# Build frontend first
+cd ../frontend && npm run build
+
+# Build binary
+cd ../backend
+pyinstaller --clean --onefile \
+  --name labelforge \
+  --add-data "../frontend/dist:frontend/dist" \
+  --add-data "app:app" \
+  --hidden-import=sqlalchemy \
+  --hidden-import=fastapi \
+  --hidden-import=uvicorn \
+  --hidden-import=jwt \
+  --hidden-import=passlib \
+  --hidden-import=apscheduler \
+  --hidden-import=ffmpeg \
+  --hidden-import=onnxruntime \
+  --hidden-import=email_validator \
+  app/main.py
+
+# Binary at: backend/dist/labelforge
+```
 
 ## 📖 5-Minute Tutorial
 
