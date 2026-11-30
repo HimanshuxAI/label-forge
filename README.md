@@ -11,14 +11,18 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/HimanshuxAI/label-forge/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/HimanshuxAI/label-forge/ci.yml?branch=main&logo=github&label=CI"></a>
-  <a href="https://github.com/HimanshuxAI/label-forge/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/HimanshuxAI/label-forge?logo=github&label=Release"></a>
   <a href="https://github.com/HimanshuxAI/label-forge/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/github/license/HimanshuxAI/label-forge?color=blue"></a>
   <a href="https://github.com/HimanshuxAI/label-forge/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/HimanshuxAI/label-forge?style=social"></a>
+  <a href="https://github.com/HimanshuxAI/label-forge/issues"><img alt="Issues" src="https://img.shields.io/github/issues/HimanshuxAI/label-forge"></a>
+  <a href="https://github.com/HimanshuxAI/label-forge/pulls"><img alt="Pull Requests" src="https://img.shields.io/github/issues-pr/HimanshuxAI/label-forge"></a>
   <br>
-  <a href="https://discord.gg/label-forge"><img alt="Discord" src="https://img.shields.io/discord/123456789?logo=discord&label=Discord"></a>
-  <a href="https://hub.docker.com/r/himanshuxai/label-forge"><img alt="Docker Pulls" src="https://img.shields.io/docker/pulls/himanshuxai/label-forge?logo=docker&label=Docker%20Pulls"></a>
-  <a href="https://pypi.org/project/labelforge/"><img alt="PyPI" src="https://img.shields.io/pypi/v/labelforge?logo=pypi&label=PyPI"></a>
+  <img alt="Python" src="https://img.shields.io/badge/Python-3.11%2B-blue?logo=python">
+  <img alt="FastAPI" src="https://img.shields.io/badge/FastAPI-0.112-009688?logo=fastapi">
+  <img alt="React" src="https://img.shields.io/badge/React-18-61DAFB?logo=react">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.4-3178C6?logo=typescript">
+  <img alt="Tailwind" src="https://img.shields.io/badge/Tailwind-3.4-38B2AC?logo=tailwindcss">
+  <img alt="Docker" src="https://img.shields.io/badge/Docker-ready-2496ED?logo=docker">
+  <img alt="Platform" src="https://img.shields.io/badge/Platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey">
 </p>
 
 ---
@@ -451,7 +455,7 @@ WantedBy=multi-user.target
 ```bash
 # Backend
 cd backend
-pip install -r requirements-dev.txt
+pip install -e ".[dev]"
 pytest -v --cov=app --cov-report=html
 
 # Frontend
@@ -479,7 +483,7 @@ cd label-forge
 # Backend
 cd backend
 python -m venv .venv && source .venv/bin/activate
-pip install -r requirements-dev.txt
+pip install -e ".[dev]"
 pre-commit install
 
 # Frontend
@@ -525,8 +529,8 @@ Submit to [awesome-labelforge](https://github.com/HimanshuxAI/awesome-labelforge
 |---|---|
 | [GitHub Issues](https://github.com/HimanshuxAI/label-forge/issues) | Bug reports, feature requests |
 | [GitHub Discussions](https://github.com/HimanshuxAI/label-forge/discussions) | Questions, ideas, showcase |
-| [Discord](https://discord.gg/label-forge) | Real-time chat, community help |
-| [Docs](https://label-forge.readthedocs.io) | Full documentation |
+| [Discord](https://discord.gg/YOUR_INVITE) | Real-time chat, community help |
+| [Docs](https://label-forge.readthedocs.io) | Full documentation (coming soon) |
 
 ---
 
