@@ -1,9 +1,4 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HimanshuxAI/label-forge/main/assets/logo-dark.svg" width="280">
-    <img alt="LabelForge" src="https://raw.githubusercontent.com/HimanshuxAI/label-forge/main/assets/logo-light.svg" width="280">
-  </picture>
-</p>
+# LabelForge
 
 <p align="center">
   <strong>Offline-first, keyboard-driven data labeling platform for video & images.</strong><br>
@@ -529,8 +524,8 @@ Submit to [awesome-labelforge](https://github.com/HimanshuxAI/awesome-labelforge
 |---|---|
 | [GitHub Issues](https://github.com/HimanshuxAI/label-forge/issues) | Bug reports, feature requests |
 | [GitHub Discussions](https://github.com/HimanshuxAI/label-forge/discussions) | Questions, ideas, showcase |
-| [Discord](https://discord.gg/YOUR_INVITE) | Real-time chat, community help |
-| [Docs](https://label-forge.readthedocs.io) | Full documentation (coming soon) |
+| [Discord](https://discord.gg/label-forge) | Real-time chat, community help *(invite coming soon)* |
+| [Documentation](https://github.com/HimanshuxAI/label-forge/tree/main/docs) | Full documentation |
 
 ---
 
