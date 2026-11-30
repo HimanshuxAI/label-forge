@@ -546,9 +546,9 @@ We welcome contributions! Please read our [Contributing Guide](CONTRIBUTING.md) 
 git clone https://github.com/HimanshuxAI/label-forge
 cd label-forge
 
-# Backend
+# Backend (Python 3.11/3.12)
 cd backend
-python -m venv .venv && source .venv/bin/activate
+python3.12 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 pre-commit install
 
