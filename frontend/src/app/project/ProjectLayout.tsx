@@ -1,6 +1,6 @@
 import { Outlet, NavLink, useParams } from 'react-router-dom'
 import { useEffect } from 'react'
-import { LayoutDashboard, Video, Tag, SlidersHorizontal, MousePointer, CheckCircle, Download, ChevronLeft, ChevronRight } from 'lucide-react'
+import { LayoutDashboard, Video, Tag, SlidersHorizontal, MousePointer, CheckCircle, Download, Users, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useProject } from '@/hooks/useProject.tsx'
 import { api } from '@/lib/api'
 import { ProjectResponse, ClassResponse, MediaResponse } from '@/types'
@@ -16,6 +16,7 @@ const projectNav = [
   { path: 'labeling', label: 'Labeling', icon: MousePointer },
   { path: 'review', label: 'Review', icon: CheckCircle },
   { path: 'export', label: 'Export', icon: Download },
+  { path: 'members', label: 'Team', icon: Users },
 ]
 
 export function ProjectLayout() {

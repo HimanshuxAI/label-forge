@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  labelforge:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    volumes:
+      - labelforge-data:/data
+    environment:
+      - LF_DATA_DIR=/data
+      - LF_PORT=8080
+      - LF_HOST=0.0.0.0
+      - SECRET_KEY=${SECRET_KEY:-your-secret-key-change-in-production}
+      - DATABASE_URL=${DATABASE_URL:-sqlite+aiosqlite:////data/labelforge.db}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+volumes:
+  labelforge-data:

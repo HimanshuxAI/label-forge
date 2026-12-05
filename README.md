@@ -145,6 +145,40 @@ labelforge restart
 
 ---
 
+### 👥 Share with Your Team (3 Ways)
+
+#### Way 1: Docker Compose — One Command (Easiest)
+```bash
+# Send this folder to your friend, then they run:
+./run.sh docker
+# or
+docker compose up --build
+
+# Open http://localhost:8080 and sign up
+```
+
+#### Way 2: Standalone Binary — No Installation Needed
+```bash
+# Build a single executable file
+./build-binary.sh
+
+# Send backend/dist/labelforge-macos (or -linux/-windows) to your friend
+# They just run: ./labelforge-macos
+# Open http://localhost:8080
+```
+
+#### Way 3: GitHub Repo — Clone & Run
+```bash
+# Your friend clones
+git clone https://github.com/HimanshuxAI/label-forge.git
+cd label-forge
+./run.sh local    # or: ./run.sh docker
+```
+
+> 📖 See **START_HERE.md** for a friend-friendly walkthrough.
+
+---
+
 ### Option 1: Docker (Easiest, Air-Gapped Ready)
 ```bash
 # Pull pre-built image (when available)

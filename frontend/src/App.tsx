@@ -11,6 +11,7 @@ import { Sampling } from '@/app/project/Sampling'
 import { Labeling } from '@/app/project/Labeling'
 import { Review } from '@/app/project/Review'
 import { Export } from '@/app/project/Export'
+import { Members } from '@/app/project/Members'
 import { useAuth } from '@/hooks/useAuth.tsx'
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
@@ -36,6 +37,7 @@ export function App() {
           <Route path="labeling" element={<Labeling />} />
           <Route path="review" element={<Review />} />
           <Route path="export" element={<Export />} />
+          <Route path="members" element={<Members />} />
         </Route>
       </Route>
     </Routes>

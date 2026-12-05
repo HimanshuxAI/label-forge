@@ -73,3 +73,12 @@ htmlcov/
 
 # CI
 .github/
+
+# Test/sample media files
+VID_*.mp4
+VID_*.jpg
+*.onnx
+*.pt
+runs/
+assembly_verifier.py
+live_detector.py
