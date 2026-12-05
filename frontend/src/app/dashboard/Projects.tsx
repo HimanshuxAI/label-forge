@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Plus, Search, Filter, MoreVertical, Edit, Trash2, Users, Eye, Download } from 'lucide-react'
+import { Plus, Trash2, Users, Eye, Video } from 'lucide-react'
 import { useAuth } from '@/hooks/useAuth'
 import { useProject } from '@/hooks/useProject'
 import { api } from '@/lib/api'
-import { ProjectResponse, ProjectCreate } from '@/types'
+import { ProjectResponse } from '@/types'
 import toast from 'react-hot-toast'
 
 export function Projects() {
-  const { user } = useAuth()
-  const { setProject, clear } = useProject()
+  useAuth()
+  useProject()
   const [projects, setProjects] = useState<ProjectResponse[]>([])
   const [loading, setLoading] = useState(true)
   const [showCreate, setShowCreate] = useState(false)
@@ -21,8 +21,7 @@ export function Projects() {
 
   const loadProjects = async () => {
     try {
-      const res = await api.get<ProjectResponse[]>('/projects')
-      setProjects(res.data)
+      await api.get<ProjectResponse[]>('/projects').then((res) => setProjects(res.data))
     } catch (e) {
       toast.error('Failed to load projects')
     } finally {
@@ -34,7 +33,7 @@ export function Projects() {
     e.preventDefault()
     if (!newName.trim()) return
     try {
-      const res = await api.post<ProjectResponse>('/projects', { name: newName.trim(), annotation_type: 'detection' })
+      await api.post<ProjectResponse>('/projects', { name: newName.trim(), annotation_type: 'detection' })
       toast.success('Project created')
       setShowCreate(false)
       setNewName('')

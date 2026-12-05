@@ -1,11 +1,12 @@
 import { Outlet, NavLink, useLocation } from 'react-router-dom'
-import { useAuth } from '@/hooks/useAuth'
-import { LayoutDashboard, Video, Tag, Settings, LogOut, User, ChevronLeft, ChevronRight } from 'lucide-react'
+import { useAuth, useAuthStore } from '@/hooks/useAuth'
+import { LayoutDashboard, LogOut, ChevronLeft, ChevronRight } from 'lucide-react'
 import { clsx } from 'clsx'
 import { useState } from 'react'
 
 export function Layout() {
-  const { user, logout } = useAuth()
+  const { user } = useAuth()
+  const { logout } = useAuthStore()
   const location = useLocation()
   const [collapsed, setCollapsed] = useState(false)
 
@@ -30,7 +31,6 @@ export function Layout() {
           <nav className="flex-1 overflow-y-auto p-3 space-y-1" aria-label="Main navigation">
             {navItems.map((item) => {
               const Icon = item.icon
-              const isActive = location.pathname === item.path
               return (
                 <NavLink
                   key={item.path}

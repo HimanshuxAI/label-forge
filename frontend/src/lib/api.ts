@@ -1,5 +1,5 @@
 import axios from 'axios'
-import { useAuth } from '@/hooks/useAuth'
+import { useAuthStore } from '@/hooks/useAuth'
 
 export const api = axios.create({
   baseURL: '/api',
@@ -8,7 +8,7 @@ export const api = axios.create({
 })
 
 api.interceptors.request.use((config) => {
-  const token = useAuth.getState().token
+  const token = useAuthStore.getState().token
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
@@ -19,7 +19,7 @@ api.interceptors.response.use(
   (res) => res,
   (error) => {
     if (error.response?.status === 401) {
-      useAuth.getState().logout()
+      useAuthStore.getState().logout()
       window.location.href = '/login'
     }
     return Promise.reject(error)
