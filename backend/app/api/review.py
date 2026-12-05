@@ -5,7 +5,7 @@ from sqlalchemy import select, func
 from app.core.database import get_db
 from app.core.security import get_current_active_user
 from app.models import Review, ReviewDecision, Task, TaskStatus, Project, ProjectMember, UserRole
-from app.schemas import ReviewCreate, ReviewResponse
+from app.schemas import ReviewCreate, ReviewResponse, TaskResponse
 
 router = APIRouter(prefix="/tasks/{task_id}/review", tags=["review"])
 

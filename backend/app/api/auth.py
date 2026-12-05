@@ -7,7 +7,7 @@ from app.core.security import (
     verify_password, get_password_hash, create_access_token,
     get_current_user, get_current_active_user
 )
-from app.models.user import User, UserRole
+from app.models import User, UserRole
 from app.schemas import UserCreate, UserResponse, Token, UserUpdate
 
 router = APIRouter(prefix="/auth", tags=["auth"])

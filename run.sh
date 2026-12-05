@@ -21,11 +21,25 @@ elif [ "$MODE" = "local" ]; then
     echo "🚀 Starting LabelForge locally..."
     echo ""
     
-    # Check Python
-    if ! command -v python3 &> /dev/null; then
-        echo "❌ Python 3 not found. Install Python 3.12+ first."
+    # Check Python 3.12 (3.13+ breaks pydantic-core)
+    PYTHON_BIN=""
+    for py in python3.12 python3.11 python3; do
+        if command -v $py &> /dev/null; then
+            VER=$($py --version 2>&1 | cut -d' ' -f2 | cut -d'.' -f1,2)
+            MAJOR=$($py --version 2>&1 | cut -d' ' -f2 | cut -d'.' -f1)
+            MINOR=$($py --version 2>&1 | cut -d' ' -f2 | cut -d'.' -f2)
+            if [ "$MAJOR" = "3" ] && [ "$MINOR" -lt 13 ]; then
+                PYTHON_BIN=$py
+                break
+            fi
+        fi
+    done
+    if [ -z "$PYTHON_BIN" ]; then
+        echo "❌ Python 3.11 or 3.12 not found. Install it first:"
+        echo "   brew install python@3.12"
         exit 1
     fi
+    echo "🐍 Using $PYTHON_BIN ($($PYTHON_BIN --version))"
     
     # Check Node
     if ! command -v node &> /dev/null; then
@@ -40,12 +54,15 @@ elif [ "$MODE" = "local" ]; then
         echo "   Ubuntu: sudo apt-get install ffmpeg"
     fi
     
-    # Backend setup
+    # Backend setup - always recreate venv to avoid version conflicts
     cd backend
-    if [ ! -d ".venv" ]; then
-        echo "📦 Creating Python virtual environment..."
-        python3 -m venv .venv
+    if [ -d ".venv" ]; then
+        OLD_PY=$(cat .venv/pyvenv.cfg 2>/dev/null | grep "version" | cut -d' ' -f2 || echo "unknown")
+        echo "🗑️  Removing old venv (was $OLD_PY)..."
+        rm -rf .venv
     fi
+    echo "📦 Creating Python virtual environment with $PYTHON_BIN..."
+    $PYTHON_BIN -m venv .venv
     source .venv/bin/activate
     
     echo "📦 Installing backend dependencies..."

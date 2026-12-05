@@ -15,7 +15,7 @@ from sqlalchemy.orm import selectinload
 from app.core.database import get_db
 from app.core.security import get_current_active_user
 from app.core.config import get_settings
-from app.models import Export, ExportFormat, Project, ProjectMember, UserRole, Task, TaskStatus, Annotation, Class, Media, MediaType
+from app.models import Export, Project, ProjectMember, UserRole, Task, TaskStatus, Annotation, Class, Media, MediaType
 from app.schemas import ExportCreate, ExportResponse, ExportFormat as SchemaExportFormat
 
 router = APIRouter(prefix="/projects/{project_id}/exports", tags=["exports"])
