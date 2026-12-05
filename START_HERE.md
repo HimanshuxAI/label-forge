@@ -128,6 +128,43 @@ Go to: **http://localhost:8080**
 
 ---
 
+## 🌍 Share Over Internet (Friend in Different City/Network)
+
+### Super Easy: ngrok (2 minutes)
+
+```bash
+# 1. Install ngrok (one time)
+brew install ngrok                    # macOS
+# or download from ngrok.com
+
+# 2. Get free authtoken from ngrok.com → sign up → copy token
+ngrok config add-authtoken YOUR_TOKEN
+
+# 3. Start LabelForge + tunnel with one command
+cd label-forge
+./share.sh docker
+```
+
+You'll see a URL like:
+```
+👉 https://abc123.ngrok-free.app
+```
+
+**Send this URL to your friend!** They open it, sign up, and you invite them in the **Team** tab.
+
+> ⚠️ Free ngrok URLs change each restart. For a permanent URL, upgrade ngrok or use Cloudflare Tunnel.
+
+### Alternative: Cloudflare Tunnel (free, permanent URL)
+
+```bash
+brew install cloudflared
+cloudflared tunnel login
+cloudflared tunnel create labelforge
+cloudflared tunnel run labelforge --url http://localhost:8080
+```
+
+---
+
 ## 🌐 Run a Shared Server (Both Connect to Same Instance)
 
 If you want you AND your friend to use the **same** LabelForge with shared data:

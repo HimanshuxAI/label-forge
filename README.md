@@ -177,6 +177,15 @@ cd label-forge
 
 > 📖 See **START_HERE.md** for a friend-friendly walkthrough.
 
+#### 🌍 Share over Internet (friend in different network)
+```bash
+# 1. Install ngrok: brew install ngrok
+# 2. Add token: ngrok config add-authtoken YOUR_TOKEN (from ngrok.com)
+# 3. Run:
+./share.sh docker
+# → Copy the https://xxx.ngrok-free.app URL → send to friend!
+```
+
 ---
 
 ### Option 1: Docker (Easiest, Air-Gapped Ready)
