@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
-import { useProject } from '@/hooks/useProject'
+import { useProject } from '@/hooks/useProject.tsx'
 import { api } from '@/lib/api'
-import { MediaResponse, FrameExtractConfig, MediaType } from '@/types'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { MediaResponse, FrameExtractConfig } from '@/types'
 import { Video, Image, Upload, Loader2, Trash2, Play, Settings, X } from 'lucide-react'
 import { clsx } from 'clsx'
 import toast from 'react-hot-toast'
@@ -10,7 +9,7 @@ import toast from 'react-hot-toast'
 export function Ingest() {
   const { currentProject, setMedia } = useProject()
   const [media, setMediaList] = useState<MediaResponse[]>([])
-  const [loading, setLoading] = useState(false)
+  // const [loading, setLoading] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [showExtract, setShowExtract] = useState<string | null>(null)
   const [extractConfig, setExtractConfig] = useState<FrameExtractConfig>({
@@ -66,8 +65,9 @@ export function Ingest() {
         const res = await api.post<MediaResponse>(`/projects/${currentProject.id}/media`, formData, {
           headers: { 'Content-Type': 'multipart/form-data' },
         })
-        setMediaList(prev => [...prev, res.data])
-        setMedia(prev => [...prev, res.data])
+        const newMedia = [...media, res.data]
+        setMediaList(newMedia)
+        setMedia(newMedia)
         toast.success(`Uploaded ${file.name}`)
       } catch (err) {
         toast.error(`Failed to upload ${file.name}`)
@@ -80,29 +80,13 @@ export function Ingest() {
     if (!confirm('Delete this media and all its extracted frames?')) return
     try {
       await api.delete(`/projects/${currentProject!.id}/media/${mediaId}`)
-      setMediaList(prev => prev.filter(m => m.id !== mediaId))
-      setMedia(prev => prev.filter(m => m.id !== mediaId))
+      const newMedia = media.filter((m) => m.id !== mediaId)
+      setMediaList(newMedia)
+      setMedia(newMedia)
       toast.success('Media deleted')
     } catch (e) {
       toast.error('Failed to delete media')
     }
-  }
-
-  const handleExtractFrames = async (mediaId: number) => {
-    try {
-      await api.post(`/projects/${currentProject!.id}/media/${mediaId}/extract-frames`, extractConfig)
-      toast.success('Frames extracted and tasks created')
-      setShowExtract(null)
-    } catch (e) {
-      toast.error('Failed to extract frames')
-    }
-  }
-
-  const getTypeIcon = (type: MediaType) => type === 'video' ? Video : Image
-  const formatSize = (bytes: number) => {
-    if (bytes < 1024) return `${bytes} B`
-    if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
-    return `${(bytes / (1024 * 1024)).toFixed(1)} MB`
   }
 
   return (
@@ -112,43 +96,42 @@ export function Ingest() {
         <p className="text-slate-500">Upload videos or images and extract frames for labeling</p>
       </div>
 
-      <Card className={clsx('border-2 border-dashed', uploading && 'border-primary-300 bg-primary-50')}>
-        <div
-          className="p-12 text-center"
-          onDragOver={handleDragOver}
-          onDrop={handleDrop}
-          onClick={() => fileInputRef.current?.click()}
-        >
-          <input
-            ref={fileInputRef}
-            type="file"
-            multiple
-            accept=".mp4,.mov,.avi,.mkv,.webm,.jpg,.jpeg,.png,.webp,.bmp,.tiff"
-            onChange={handleFileSelect}
-            className="hidden"
-            disabled={uploading}
-          />
-          <Upload className="mx-auto h-12 w-12 text-slate-300 mb-4" />
-          <p className="text-lg font-medium text-slate-900">Drag & drop videos or images here</p>
-          <p className="text-slate-500 mt-1">or click to browse</p>
-          <p className="text-xs text-slate-400 mt-2">MP4, MOV, AVI, MKV, WebM, JPG, PNG, WebP, BMP, TIFF</p>
-          {uploading && (
-            <div className="mt-4 flex items-center justify-center gap-2 text-primary-600">
-              <Loader2 className="h-5 w-5 animate-spin" />
-              <span>Uploading...</span>
-            </div>
-          )}
-        </div>
-      </Card>
+      <div
+        className={clsx('border-2 border-dashed', uploading && 'border-primary-300 bg-primary-50')}
+        onDragOver={handleDragOver}
+        onDrop={handleDrop}
+        onClick={() => fileInputRef.current?.click()}
+      >
+        <input
+          ref={fileInputRef}
+          type="file"
+          multiple
+          accept=".mp4,.mov,.avi,.mkv,.webm,.jpg,.jpeg,.png,.webp,.bmp,.tiff"
+          onChange={handleFileSelect}
+          className="hidden"
+          disabled={uploading}
+        />
+        <Upload className="mx-auto h-12 w-12 text-slate-300 mb-4" />
+        <p className="text-lg font-medium text-slate-900">Drag & drop videos or images here</p>
+        <p className="text-slate-500 mt-1">or click to browse</p>
+        <p className="text-xs text-slate-400 mt-2">MP4, MOV, AVI, MKV, WebM, JPG, PNG, WebP, BMP, TIFF</p>
+        {uploading && (
+          <div className="mt-4 flex items-center justify-center gap-2 text-primary-600">
+            <Loader2 className="h-5 w-5 animate-spin" />
+            <span>Uploading...</span>
+          </div>
+        )}
+      </div>
 
       {media.length === 0 && !uploading ? (
-        <Card>
-          <CardContent className="py-12 text-center">
-            <Video className="mx-auto h-16 w-16 text-slate-300 mb-4" />
-            <h3 className="text-lg font-medium text-slate-900 mb-2">No media uploaded</h3>
-            <p className="text-slate-500">Upload videos or images to get started</p>
-          </CardContent>
-        </Card>
+        <div className="card p-12 text-center">
+          <Video className="mx-auto h-16 w-16 text-slate-300 mb-4" />
+          <h3 className="text-lg font-medium text-slate-900 mb-2">No media uploaded</h3>
+          <p className="text-slate-500 mb-6">Upload videos or images to get started</p>
+          <button onClick={() => fileInputRef.current?.click()} className="btn-primary">
+            <Upload className="h-4 w-4" /> Create Media
+          </button>
+        </div>
       ) : (
         <div className="space-y-4">
           {media.map((m) => (
@@ -190,7 +173,7 @@ function MediaCard({
   const canExtract = media.type === 'video'
 
   return (
-    <Card className="overflow-hidden">
+    <div className={clsx('card p-4 overflow-hidden', showExtract && 'ring-2 ring-primary-500')}>
       <div className="p-4">
         <div className="flex items-center gap-4">
           <div className={clsx('h-14 w-14 rounded-lg flex items-center justify-center', media.type === 'video' ? 'bg-blue-100' : 'bg-green-100')}>
@@ -291,7 +274,7 @@ function MediaCard({
           </div>
         )}
       </div>
-    </Card>
+    </div>
   )
 }
 
