@@ -1,7 +1,7 @@
-import { Outlet, NavLink, useParams, useLocation } from 'react-router-dom'
+import { Outlet, NavLink, useParams } from 'react-router-dom'
 import { useEffect } from 'react'
 import { LayoutDashboard, Video, Tag, SlidersHorizontal, MousePointer, CheckCircle, Download, ChevronLeft, ChevronRight } from 'lucide-react'
-import { useProject } from '@/hooks/useProject'
+import { useProject } from '@/hooks/useProject.tsx'
 import { api } from '@/lib/api'
 import { ProjectResponse, ClassResponse, MediaResponse } from '@/types'
 import { clsx } from 'clsx'
@@ -21,7 +21,6 @@ const projectNav = [
 export function ProjectLayout() {
   const { projectId } = useParams<{ projectId: string }>()
   const { currentProject, setProject, setClasses, setMedia, clear } = useProject()
-  const location = useLocation()
   const [collapsed, setCollapsed] = useState(false)
 
   useEffect(() => {
@@ -76,7 +75,6 @@ export function ProjectLayout() {
           <nav className="flex-1 overflow-y-auto p-2 space-y-1" aria-label="Project navigation">
             {projectNav.map((item) => {
               const Icon = item.icon
-              const isActive = location.pathname.endsWith(item.path)
               return (
                 <NavLink
                   key={item.path}

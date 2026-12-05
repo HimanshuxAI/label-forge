@@ -37,6 +37,7 @@ export interface ProjectStats {
   rejected_frames: number
   in_progress_frames: number
   unassigned_frames: number
+  submitted_frames: number
   class_distribution: Record<string, number>
   labeler_progress: Array<{ user: string; frames: number }>
 }
@@ -98,8 +99,8 @@ export interface TaskResponse {
 export interface TaskListResponse {
   tasks: TaskResponse[]
   total: number
-  page: int
-  page_size: int
+  page: number
+  page_size: number
 }
 
 export interface FrameExtractConfig {
@@ -136,8 +137,8 @@ export interface ReviewDecision {
 
 export interface ReviewResponse {
   id: number
-  task_id: int
-  reviewer_id: int
+  task_id: number
+  reviewer_id: number
   decision: 'approve' | 'reject'
   comment: string | null
   created_at: string
@@ -151,13 +152,13 @@ export interface ExportCreate {
 }
 
 export interface ExportResponse {
-  id: int
-  project_id: int
-  creator_id: int
+  id: number
+  project_id: number
+  creator_id: number
   format: string
   filter_query: Record<string, any>
   file_path: string
-  file_size: int
+  file_size: number
   created_at: string
 }
 

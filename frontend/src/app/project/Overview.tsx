@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { useProject } from '@/hooks/useProject'
+import { useProject } from '@/hooks/useProject.tsx'
 import { api } from '@/lib/api'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Video, Tag, MousePointer, CheckCircle, Download, TrendingUp, Clock, AlertCircle, Users, SlidersHorizontal } from 'lucide-react'
+import { Video, Tag, MousePointer, CheckCircle, Clock, Users, SlidersHorizontal } from 'lucide-react'
 import { clsx } from 'clsx'
+import { ProjectStats } from '@/types'
 
 interface StatCardProps {
   title: string
@@ -34,7 +35,7 @@ function StatCard({ title, value, icon: Icon, color, description }: StatCardProp
 
 export function Overview() {
   const { currentProject } = useProject()
-  const [stats, setStats] = useState<any>(null)
+  const [stats, setStats] = useState<ProjectStats | null>(null)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {

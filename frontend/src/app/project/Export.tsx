@@ -1,12 +1,12 @@
-import { useProject } from '@/hooks/useProject'
+import { useProject } from '@/hooks/useProject.tsx'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
-import { Download, CheckCircle, AlertCircle, FileText, Code, Database } from 'lucide-react'
-import Link from 'next/link'
+import { Download, CheckCircle, FileText, Code, Database, MousePointer } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { clsx } from 'clsx'
 
 function StepCard({ icon: Icon, title, description, href, current }: { icon: React.ComponentType<{ className?: string }>, title: string, description: string, href: string, current: boolean }) {
   return (
-    <Link href={href} className={clsx('card p-6 flex items-start gap-4 transition-all', current && 'ring-2 ring-primary-500 bg-primary-50')}>
+    <Link to={href} className={clsx('card p-6 flex items-start gap-4 transition-all', current && 'ring-2 ring-primary-500 bg-primary-50')}>
       <div className={clsx('h-12 w-12 rounded-xl flex items-center justify-center flex-shrink-0', current ? 'bg-primary-100 text-primary-600' : 'bg-slate-100 text-slate-400')}>
         <Icon className="h-6 w-6" />
       </div>

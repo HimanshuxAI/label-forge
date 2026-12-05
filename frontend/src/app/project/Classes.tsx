@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
-import { useProject } from '@/hooks/useProject'
+import { useProject } from '@/hooks/useProject.tsx'
 import { api } from '@/lib/api'
 import { ClassResponse, ClassCreate } from '@/types'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card'
+import { Card, CardContent } from '@/components/ui/Card'
 import { Plus, Trash2, GripVertical, Palette, Keyboard } from 'lucide-react'
-import { clsx } from 'clsx'
 import toast from 'react-hot-toast'
 
 export function Classes() {
-  const { currentProject, classes, setClasses } = useProject()
+  const { currentProject, classes, setClasses, addClass, deleteClass } = useProject()
   const [showCreate, setShowCreate] = useState(false)
   const [newClass, setNewClass] = useState<Partial<ClassCreate>>({ name: '', color: '#3b82f6', type: 'box', hotkey: '', order: 0 })
 
@@ -33,7 +32,7 @@ export function Classes() {
     if (!newClass.name?.trim()) return
     try {
       const res = await api.post<ClassResponse>(`/projects/${currentProject!.id}/classes`, newClass)
-      setClasses(prev => [...prev, res.data])
+      addClass(res.data)
       toast.success('Class created')
       setShowCreate(false)
       setNewClass({ name: '', color: '#3b82f6', type: 'box', hotkey: '', order: 0 })
@@ -46,20 +45,10 @@ export function Classes() {
     if (!confirm('Delete this class?')) return
     try {
       await api.delete(`/projects/${currentProject!.id}/classes/${id}`)
-      setClasses(prev => prev.filter(c => c.id !== id))
+      deleteClass(id)
       toast.success('Class deleted')
     } catch (e) {
       toast.error('Failed to delete class')
-    }
-  }
-
-  const handleReorder = async (newOrder: ClassResponse[]) => {
-    try {
-      await api.post(`/projects/${currentProject!.id}/classes/reorder`, { class_ids: newOrder.map(c => c.id) })
-      setClasses(newOrder)
-    } catch (e) {
-      toast.error('Failed to reorder')
-      loadClasses()
     }
   }
 
@@ -88,7 +77,7 @@ export function Classes() {
             </div>
           ) : (
             <div className="space-y-3">
-              {classes.map((cls, idx) => (
+              {classes.map((cls) => (
                 <div key={cls.id} className="flex items-center gap-4 p-3 bg-slate-50 rounded-lg group">
                   <GripVertical className="h-5 w-5 text-slate-400 cursor-grab active:cursor-grabbing opacity-0 group-hover:opacity-100" />
                   <div className="h-8 w-8 rounded-lg flex-shrink-0" style={{ backgroundColor: cls.color }} />
