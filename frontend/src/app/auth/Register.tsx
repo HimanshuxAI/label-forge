@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useAuth } from '@/hooks/useAuth'
-import { Mail, Lock, User, AlertCircle } from 'lucide-react'
-import { clsx } from 'clsx'
+import { useAuth } from '@/hooks/useAuth.tsx'
+import { Mail, Lock, User } from 'lucide-react'
 import toast from 'react-hot-toast'
 
 export function Register() {
