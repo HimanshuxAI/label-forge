@@ -11,7 +11,7 @@ import { Sampling } from '@/app/project/Sampling'
 import { Labeling } from '@/app/project/Labeling'
 import { Review } from '@/app/project/Review'
 import { Export } from '@/app/project/Export'
-import { useAuth } from '@/hooks/useAuth'
+import { useAuth } from '@/hooks/useAuth.tsx'
 
 function PrivateRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth()
@@ -41,3 +41,5 @@ export function App() {
     </Routes>
   )
 }
+
+export default App
